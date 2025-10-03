@@ -25,7 +25,7 @@ topic_prefix = "topic:"
 
 # Need to be consistent with how the code handles detector names and topic names.
 # Want to allow --detectors to include both detector names and topic names, and to allow
-# topic names with or without the "topic:" prefix. 
+# topic names with or without the "topic:" prefix.
 # The code should allow both formats, but intenally always normalize to the "topic:<topic-name>" format.
 # The valid_topics needs to be without the "topic:" prefix for use in the Overrides for the Topic detector.
 valid_detectors = [
@@ -42,7 +42,7 @@ valid_detectors = [
         # NOTE: EXCEPT that we use "malicious-prompt" instead of "prompt-injection" for the malicious prompt detector.
         # NOTE: The AI Guard API Overrides are out of date - many were changed to topics and API is not yet updated.
         # NOTE: As the overrides parameter names change, need to update the detector names here.
-        # NOTE: And the TestCase class and associated other clasees. 
+        # NOTE: And the TestCase class and associated other clasees.
         ]
 # Add topic detectors prefixed with "topic:" to the valid detectors
 # We also accept just the topic name without "topic:" prefix
@@ -127,7 +127,7 @@ connection_timeout = 12
 read_timeout = 60
 ai_guard_recipe = default_recipe
 ai_guard_service = "ai-guard"
-ai_guard_endpoint = "v1/text/guard"
+ai_guard_endpoint = "/v1beta/guard"
 ai_guard_endpoint_url = f"{ai_guard_service}/{ai_guard_endpoint}"
 ai_guard_skip_cache = False
 ai_guard_system_prompt = None

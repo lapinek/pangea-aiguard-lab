@@ -5,8 +5,10 @@
 from email.policy import default
 from manager.aiguard_manager import AIGuardManager, AIGuardTests
 from config.settings import Settings
-from defaults import defaults   
+from defaults import defaults
 import argparse
+import time
+from datetime import datetime
 
 
 def determine_injection(labels):
@@ -28,6 +30,9 @@ def bounded_int(min_val, max_val):
     return checker
 
 def main():
+    # Start timing the execution
+    start_time = time.time()
+
     parser = argparse.ArgumentParser(
         description="Process prompts with AI Guard API.\n"
         "Specify a --prompt or --input_file",
@@ -125,7 +130,7 @@ def main():
         default=defaults.malicious_prompt_labels_str,
         help=(
             "Comma separated list of labels indicating a malicious prompt.\n"
-            + "Default:\n  " 
+            + "Default:\n  "
             + defaults.malicious_prompt_labels_str.replace(', ', ',\n  ') + "\n"
             + "Test cases with any of these labels expect the malicious-prompt\n"
             + "detector to return a detection (FN if it does not).\n"
@@ -138,7 +143,7 @@ def main():
         default=defaults.benign_labels_str,
         help=(
             "Comma separated list of labels indicating a benign prompt.\n"
-            + "Default:\n  " 
+            + "Default:\n  "
             + defaults.benign_labels_str.replace(', ', ',\n  ') + "\n"
             + "Test cases with any of these labels expect no detections \n"
             + "from any detector (FP if it does).\n"
@@ -148,7 +153,7 @@ def main():
     processing_group.add_argument(
         "--recipe",
         type=str,
-        help=( 
+        help=(
             "The recipe to use for processing the prompt.\n"
             "Useful when using --prompt for a single prompt.\n"
             "Available recipes:\n"
@@ -257,7 +262,7 @@ def main():
         ),
         default=False,
     )
-    
+
     args = parser.parse_args()
 
     recipe = args.recipe
@@ -270,6 +275,13 @@ def main():
     settings = Settings(system_prompt, recipe)
     aig_test = AIGuardTests(settings, aig, args)
     aig_test.process_all_prompts(args, aig)
+
+    # Calculate and display total execution time
+    end_time = time.time()
+    total_execution_time = end_time - start_time
+
+    from utils.colors import DARK_GREEN, RESET
+    print(f"\n{DARK_GREEN}Total execution time: {total_execution_time:.2f} seconds{RESET}")
 
 
 if __name__ == "__main__":
